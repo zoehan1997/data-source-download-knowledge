@@ -1,0 +1,16 @@
+{
+  "name": "data-source-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Markdown 数据源配置与抓取预览平台",
+  "main": "server/app.js",
+  "scripts": {
+    "start": "node server/app.js",
+    "dev": "node server/app.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "cheerio": "1.0.0-rc.12",
+    "js-yaml": "4.3.2"
+  }
+}

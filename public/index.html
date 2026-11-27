@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>数据源配置工作台</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark">DS</div><div><strong>数据源工作台</strong><span>采集配置中心</span></div></div>
+    <nav>
+      <button class="nav-item active"><span>▦</span>数据源</button>
+      <button class="nav-item"><span>◷</span>运行记录</button>
+      <button class="nav-item"><span>◇</span>规则回归</button>
+      <button class="nav-item"><span>⚙</span>系统设置</button>
+    </nav>
+    <div class="source-summary"><span>当前工作区</span><strong>生产配置</strong><small>本地数据源</small></div>
+  </aside>
+
+  <main>
+    <header class="topbar">
+      <div><span class="breadcrumb">数据源 / 新建配置</span><h1>数据源抓取配置</h1></div>
+      <div class="actions"><button id="resetButton" class="button ghost">载入示例</button><button id="validateButton" class="button secondary">校验规则</button><button id="previewButton" class="button primary">一键抓取预览</button></div>
+    </header>
+
+    <div class="workspace">
+      <section class="editor-column">
+        <div class="panel editor-panel">
+          <div class="panel-heading"><div><span class="file-dot"></span><strong>数据源配置</strong><code>example-source.md</code></div><span class="saved">已保存至工作区</span></div>
+          <textarea id="markdownEditor" spellcheck="false">---
+id: example-source
+name: 示例数据源
+enabled: true
+start_url: https://example.com
+schedule: "0 0 6 * * *"
+timezone: Asia/Shanghai
+version: 1
+---
+
+## 页面流程
+
+入口页：保存入口页面 HTML。
+
+链接选择器：a[href]
+附件选择器：a[href$=".pdf"]
+字段选择器：h1, title</textarea>
+        </div>
+        <div class="panel validation-panel"><div class="panel-heading"><strong>配置校验</strong><span class="live-dot">实时检查</span></div><div id="validationPanel"></div></div>
+      </section>
+
+      <section class="preview-column">
+        <div class="preview-heading"><div><span class="eyebrow">抓取预览</span><h2>运行结果</h2></div><span class="environment">静态页面模式</span></div>
+        <div id="resultPanel" class="result-panel"><div class="empty-state"><div class="empty-icon">↗</div><h3>等待抓取预览</h3><p>配置完成后点击“一键抓取预览”，系统会校验规则并请求入口页。</p></div></div>
+      </section>
+    </div>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
